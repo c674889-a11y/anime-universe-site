@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="以心情與人格探索真正適合你的動漫作品。" />
+  <title>ANIME UNIVERSE｜動漫探索入口</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top"><span class="brand-mark">✦</span><span>ANIME<br><em>UNIVERSE</em></span></a>
+    <nav class="nav-links" aria-label="主要導覽">
+      <a href="#explore">探索動漫</a><a href="#universe">你的宇宙</a><a href="#plan">網站規劃</a><a href="#about">關於計畫</a>
+    </nav>
+    <button class="nav-cta" id="loginBtn">登入 / 收藏</button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">A PERSONAL ANIME JOURNEY</p>
+        <h1>今天的你，<br><span>適合哪一部動漫？</span></h1>
+        <p class="hero-text">用心情、人格與觀看足跡，找到真正適合你的作品。少一點盲目滑榜，多一點剛剛好的相遇。</p>
+        <div class="hero-actions"><a class="button button-primary" href="#explore">開始探索 <span>↗</span></a><a class="text-link" href="#universe">看看你的動漫宇宙</a></div>
+        <div class="hero-meta"><span><strong>15–35</strong> 歲動漫迷</span><span><strong>低劇透</strong> 推薦體驗</span><span><strong>手機優先</strong> 設計</span></div>
+      </div>
+      <div class="hero-art"><div class="art-glow"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><img src="assets/anime-01.jpg" alt="動漫角色視覺" /><div class="floating-note note-top">MOOD<br><b>探索中</b></div><div class="floating-note note-bottom">YOUR NEXT<br><b>FAVOURITE</b></div></div>
+    </section>
+
+    <section id="explore" class="section-wrap explore-section">
+      <div class="section-heading"><div><p class="eyebrow">01 / FIND YOUR MOOD</p><h2>先選一個今天的心情</h2></div><p>推薦會依你的選擇調整，<br>每一次探索都會留下新的足跡。</p></div>
+      <div class="mood-grid" id="moodGrid">
+        <button class="mood-card is-active" data-mood="療癒"><span>☁</span><b>想被療癒</b><small>溫柔、安心、慢慢來</small></button>
+        <button class="mood-card" data-mood="熱血"><span>↗</span><b>想要熱血</b><small>冒險、友情、突破極限</small></button>
+        <button class="mood-card" data-mood="沉浸"><span>◒</span><b>想沉浸其中</b><small>世界觀、謎團、餘韻</small></button>
+        <button class="mood-card" data-mood="歡樂"><span>✺</span><b>想放鬆歡樂</b><small>日常、吐槽、笑到最後</small></button>
+      </div>
+      <div class="recommendation-bar"><span id="moodLabel">目前心情｜療癒</span><span class="recommendation-dot"></span><span>今日推薦 03 部作品</span><button class="refresh-btn" id="refreshBtn">換一批 ↻</button></div>
+    </section>
+
+    <section class="section-wrap cards-section">
+      <div class="anime-grid" id="animeGrid"></div>
+    </section>
+
+    <section id="universe" class="universe-section">
+      <div class="section-wrap universe-layout"><div class="universe-visual"><div class="universe-label">YOUR ANIME<br><strong>UNIVERSE</strong></div><div class="star star-1">✦</div><div class="star star-2">✧</div><div class="star star-3">✦</div><div class="planet planet-a"></div><div class="planet planet-b"></div><div class="planet planet-c"></div><img src="assets/anime-02.webp" alt="動漫探索視覺" /></div><div class="universe-copy"><p class="eyebrow">02 / BUILD YOUR UNIVERSE</p><h2>你的選擇，會長成一張個人動漫地圖</h2><p>收藏、觀看進度、心情與推薦理由，慢慢累積成只屬於你的動漫人格宇宙。</p><ul class="feature-list"><li><span>01</span><div><b>心情推薦</b><small>從當下狀態開始，而不是從熱門榜開始</small></div></li><li><span>02</span><div><b>無劇透關係圖</b><small>看懂作品之間的連結，保留第一次觀看的驚喜</small></div></li><li><span>03</span><div><b>觀後餘韻</b><small>留下你的感受，讓下一次推薦更懂你</small></div></li></ul><a class="button button-dark" href="#plan">查看網站規劃 <span>→</span></a></div></div>
+    </section>
+
+    <section id="plan" class="section-wrap plan-section"><div class="section-heading"><div><p class="eyebrow">03 / THE PLAN</p><h2>從探索到回訪，形成完整體驗</h2></div><p>以手機優先、低劇透與可持續營運<br>作為網站的三個核心原則。</p></div><div class="plan-grid"><article><span class="plan-number">01</span><h3>探索動漫</h3><p>搜尋、分類、標籤與透明推薦理由，幫助使用者做出下一個觀看決定。</p></article><article><span class="plan-number">02</span><h3>累積個人資料</h3><p>收藏夾、觀看進度、無劇透評論與動漫人格報告，讓每次互動都有意義。</p></article><article><span class="plan-number">03</span><h3>內容持續成長</h3><p>每週推薦文章與短影音，透過 SEO、社群與合作帶來穩定流量。</p></article></div></section>
+
+    <section id="about" class="metrics-section"><div class="section-wrap metrics-layout"><div><p class="eyebrow">04 / OPERATE & GROW</p><h2>用可追蹤的指標，驗證推薦體驗</h2><p class="muted">這是一份依照企劃報告整理的 MVP 展示範本。正式版會將作品、會員與回饋資料接到 Supabase。</p></div><div class="metrics"><div><strong>10</strong><span>週完成第一版 MVP</span></div><div><strong>2</strong><span>篇／週推薦內容</span></div><div><strong>3–6</strong><span>個月追蹤 UV 與回訪</span></div></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-row"><div class="brand"><span class="brand-mark">✦</span><span>ANIME<br><em>UNIVERSE</em></span></div><p>網站經營與管理報告｜112410066 巫祐霆</p><span class="status-pill" id="dbStatus">Supabase：展示模式</span></div></footer>
+  <dialog id="loginDialog"><div class="dialog-inner"><button class="dialog-close" id="dialogClose">×</button><p class="eyebrow">MEMBER SPACE</p><h2>登入後收藏你的動漫宇宙</h2><p>範本階段先保留會員入口，確認版型後再接 Supabase Auth。</p><button class="button button-primary" id="demoLogin">以展示帳號繼續</button></div></dialog>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
