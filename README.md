@@ -1,22 +1,23 @@
 # Anime Universe｜網站範本
 
-這是依照「網站經營與管理報告 112410066 巫祐霆」整理的靜態網站範本。
+這是依照「網站經營與管理報告 112410066 巫祐霆」整理的動漫探索網站。
 
-## 本機預覽
+## 資料來源
 
-直接開啟 `index.html` 即可預覽。確認版型後，再接 Supabase 資料表與 GitHub Pages 部署。
+- 前端部署在 GitHub Pages
+- 動漫作品資料放在 Google 試算表
+- Apps Script 提供公開 JSON API
+- `company-lunch-ordering` Supabase 專案不再作為網站資料來源
 
-## Supabase 預留
+## Google 試算表
 
-1. 複製 `config.example.js` 為 `config.js`
-2. 填入 Supabase Project URL 與公開 anon key
-3. 正式接線時建立作品、會員、收藏、觀看進度與評論資料表
-4. 開啟 RLS，前端不要使用 service_role key
+作品資料使用第一張工作表，欄位為 `title`、`description`、`mood_tags`、`cover_key`、`recommendation_reason`、`published`。
+回饋資料使用第二張工作表，欄位為 `id`、`created_at`、`name`、`email`、`message`、`status`。
 
-## 頁面範本
+## 網站功能
 
-- 首頁與心情入口
-- 探索動漫與推薦理由
-- 個人動漫宇宙
-- 網站規劃與營運指標
-- 會員登入入口預留
+- 首頁網站介紹與動漫探索入口
+- 心情與分類篩選
+- Google 試算表資料載入
+- 本機展示會員登入與登出
+- GitHub Pages 部署
