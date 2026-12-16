@@ -15,7 +15,7 @@ const resolveCover = coverKey => {
   const legacyCoverMap = { 'poster-frieren.svg': 'poster-frieren.jpg', 'poster-blue-period.svg': 'poster-blue-period.jpg', 'poster-bocchi.svg': 'poster-bocchi.jpg' };
   if (legacyCoverMap[value]) return legacyCoverMap[value];
   if (/^(https?:)?\/\//i.test(value) || value.startsWith('/') || value.includes('/')) return value;
-  return `assets/${value}`;
+  return value;
 };
 const moodGrid = document.querySelector('#moodGrid');
 const moodLabel = document.querySelector('#moodLabel');
