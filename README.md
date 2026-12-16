@@ -5,19 +5,23 @@
 ## 資料來源
 
 - 前端部署在 GitHub Pages
-- 動漫作品資料放在 Google 試算表
-- Apps Script 提供公開 JSON API
-- `company-lunch-ordering` Supabase 專案不再作為網站資料來源
+- 動漫作品資料放在 Supabase `anime_titles` 資料表
+- Supabase REST API 提供前端資料
+- GitHub Pages 載入 `config.js` 中的公開 publishable key
 
-## Google 試算表
+## Supabase 資料表
 
-作品資料使用第一張工作表，欄位為 `title`、`description`、`mood_tags`、`cover_key`、`recommendation_reason`、`published`。
-回饋資料使用第二張工作表，欄位為 `id`、`created_at`、`name`、`email`、`message`、`status`。
+作品資料使用 `anime_titles`，欄位為 `title`、`description`、`mood_tags`、`cover_url`、`recommendation_reason`、`published`。
+`supabase-schema.sql` 包含資料表、RLS 政策與三部初始作品。
 
 ## 網站功能
 
 - 首頁網站介紹與動漫探索入口
 - 心情與分類篩選
-- Google 試算表資料載入
+- Supabase 資料載入
 - 本機展示會員登入與登出
 - GitHub Pages 部署
+
+## 本機檔案結構
+
+作品封面 JPG 同時放在 repository 根目錄與 `assets/`。前端預設使用根目錄檔案，Supabase 的 `cover_url` 儲存檔名即可。
