@@ -1,53 +1,15 @@
-const SUPABASE_URL = window.SUPABASE_URL || '';
-const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || '';
-const fallbackAnime = [
-  { title: '葬送的芙莉蓮', description: '一段關於時間、記憶與理解的安靜旅程。', mood_tags: '療癒,沉浸', cover_key: 'poster-frieren.jpg', recommendation_reason: '給正在慢慢整理心情的你', published: true },
-  { title: '藍色時期', description: '從迷惘開始，走進創作與自我探索的世界。', mood_tags: '熱血,沉浸', cover_key: 'poster-blue-period.jpg', recommendation_reason: '給想重新找到熱情的你', published: true },
-  { title: '孤獨搖滾！', description: '社恐少女與樂團夥伴，用音樂練習成為自己。', mood_tags: '歡樂,熱血', cover_key: 'poster-bocchi.jpg', recommendation_reason: '給今天需要一點勇氣的你', published: true }
-];
-let animeData = fallbackAnime;
-let activeMood = '療癒';
-let activeCategory = '全部';
-const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
-const resolveCover = coverKey => {
-  const value = String(coverKey || '').trim();
-  if (!value) return 'poster-frieren.jpg';
-  const legacyCoverMap = { 'poster-frieren.svg': 'poster-frieren.jpg', 'poster-blue-period.svg': 'poster-blue-period.jpg', 'poster-bocchi.svg': 'poster-bocchi.jpg' };
-  if (legacyCoverMap[value]) return legacyCoverMap[value];
-  if (/^(https?:)?\/\//i.test(value) || value.startsWith('/') || value.includes('/')) return value;
-  return value;
-};
-const moodGrid = document.querySelector('#moodGrid');
-const moodLabel = document.querySelector('#moodLabel');
-const animeGrid = document.querySelector('#animeGrid');
-const statusPill = document.querySelector('#dbStatus');
-const renderCards = () => {
-  const list = animeData.filter(item => {
-    const tags = String(item.mood_tags || '').split(',').map(tag => tag.trim());
-    const moodMatch = activeCategory === '全部' ? tags.includes(activeMood) : tags.includes(activeCategory);
-    return item.published !== false && moodMatch;
-  });
-  const fallback = animeData.filter(item => item.published !== false);
-  const cards = list.length ? list : fallback;
-  animeGrid.innerHTML = cards.map(item => `<article class="anime-card"><div class="anime-cover"><img src="${escapeHtml(resolveCover(item.cover_key))}" alt="${escapeHtml(item.title)}作品視覺"><span class="anime-tag">${escapeHtml(String(item.mood_tags || '動漫推薦').replaceAll(',', '・'))}</span></div><div class="anime-info"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p><div class="anime-footer"><span>推薦理由</span><span>${escapeHtml(item.recommendation_reason || '依你的心情推薦')} ↗</span></div></div></article>`).join('');
-};
-const loadAnime = async () => {
-  try {
-    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) throw new Error('Supabase 設定尚未完成');
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/anime_titles?select=title,description,mood_tags,cover_url,recommendation_reason,published&published=eq.true&order=id.asc`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
-    if (!response.ok) throw new Error(`Supabase API ${response.status}`);
-    const rows = await response.json();
-    if (Array.isArray(rows) && rows.length) { animeData = rows.map(item => ({ ...item, mood_tags: Array.isArray(item.mood_tags) ? item.mood_tags.join(',') : item.mood_tags, cover_key: item.cover_url })); statusPill.textContent = 'Supabase：已連線'; }
-    else statusPill.textContent = 'Supabase：無資料，使用展示資料';
-  } catch (error) { statusPill.textContent = 'Supabase：展示資料'; }
-  renderCards();
-};
-moodGrid.addEventListener('click', event => { const card = event.target.closest('.mood-card'); if (!card) return; document.querySelectorAll('.mood-card').forEach(item => item.classList.remove('is-active')); card.classList.add('is-active'); activeMood = card.dataset.mood; activeCategory = '全部'; document.querySelectorAll('.category-chip').forEach(item => item.classList.toggle('is-active', item.dataset.category === '全部')); moodLabel.textContent = `目前心情｜${activeMood}`; renderCards(); document.querySelector('.cards-section').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-document.querySelectorAll('.category-chip').forEach(chip => chip.addEventListener('click', () => { document.querySelectorAll('.category-chip').forEach(item => item.classList.remove('is-active')); chip.classList.add('is-active'); activeCategory = chip.dataset.category; moodLabel.textContent = `目前分類｜${activeCategory}`; renderCards(); }));
-document.querySelector('#refreshBtn').addEventListener('click', event => { renderCards(); event.currentTarget.textContent = '已更新 ✓'; setTimeout(() => event.currentTarget.textContent = '換一批 ↻', 1400); });
-const dialog = document.querySelector('#loginDialog'); const loginBtn = document.querySelector('#loginBtn'); const loginForm = document.querySelector('#loginForm'); const logoutBtn = document.querySelector('#logoutBtn'); const memberName = document.querySelector('#memberName'); const memberEmail = document.querySelector('#memberEmail'); const loginTitle = document.querySelector('#loginTitle'); const loginHint = document.querySelector('#loginHint');
-const storedMember = JSON.parse(localStorage.getItem('animeUniverseMember') || 'null');
-const updateMemberUI = member => { if (member) { loginBtn.textContent = `${member.name} ✓`; loginTitle.textContent = `嗨，${member.name}`; loginHint.textContent = '你的展示會員資料已儲存在這個瀏覽器。'; loginForm.hidden = true; logoutBtn.hidden = false; } else { loginBtn.textContent = '登入 / 收藏'; loginTitle.textContent = '登入你的動漫宇宙'; loginHint.textContent = '輸入暱稱與 Email，建立本機展示會員。'; loginForm.hidden = false; logoutBtn.hidden = true; } };
-updateMemberUI(storedMember); loginBtn.addEventListener('click', () => dialog.showModal()); document.querySelector('#dialogClose').addEventListener('click', () => dialog.close()); loginForm.addEventListener('submit', event => { event.preventDefault(); const member = { name: memberName.value.trim(), email: memberEmail.value.trim() }; localStorage.setItem('animeUniverseMember', JSON.stringify(member)); updateMemberUI(member); dialog.close(); }); logoutBtn.addEventListener('click', () => { localStorage.removeItem('animeUniverseMember'); updateMemberUI(null); dialog.close(); });
-renderCards(); loadAnime();
-
+const SUPABASE_URL=window.SUPABASE_URL||'';
+const SUPABASE_ANON_KEY=window.SUPABASE_ANON_KEY||'';
+const fallbackAnime=[{title:'葬送的芙莉蓮',description:'一段關於時間、記憶與理解的安靜旅程。',mood_tags:'療癒,沉浸',cover_key:'poster-frieren.jpg',recommendation_reason:'給正在慢慢整理心情的你',published:true},{title:'藍色時期',description:'從迷惘開始，走進創作與自我探索的世界。',mood_tags:'熱血,沉浸',cover_key:'poster-blue-period.jpg',recommendation_reason:'給想重新找到熱情的你',published:true},{title:'孤獨搖滾！',description:'社恐少女與樂團夥伴，用音樂練習成為自己。',mood_tags:'歡樂,熱血',cover_key:'poster-bocchi.jpg',recommendation_reason:'給今天需要一點勇氣的你',published:true}];
+let animeData=fallbackAnime,activeMood='療癒',activeCategory='全部',recommendationOffset=0;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cover=v=>({ 'poster-frieren.svg':'poster-frieren.jpg','poster-blue-period.svg':'poster-blue-period.jpg','poster-bocchi.svg':'poster-bocchi.jpg'}[String(v||'').trim()]||String(v||'poster-frieren.jpg').trim());
+const moodGrid=document.querySelector('#moodGrid'),moodLabel=document.querySelector('#moodLabel'),animeGrid=document.querySelector('#animeGrid'),countEl=document.querySelector('#recommendationCount'),statusPill=document.querySelector('#dbStatus');
+function renderCards(){const list=animeData.filter(x=>x.published!==false&&String(x.mood_tags||'').split(',').map(s=>s.trim()).includes(activeCategory==='全部'?activeMood:activeCategory));const src=list.length?list:animeData.filter(x=>x.published!==false);const cards=src.map((_,i)=>src[(i+recommendationOffset)%src.length]);if(countEl)countEl.textContent='今日推薦 '+cards.length+' 部作品';animeGrid.innerHTML=cards.map(x=>'<article class="anime-card"><div class="anime-cover"><img src="'+esc(cover(x.cover_key))+'" alt="'+esc(x.title)+'作品視覺"><span class="anime-tag">'+esc(String(x.mood_tags||'動漫推薦').replaceAll(',','・'))+'</span></div><div class="anime-info"><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p><div class="anime-footer"><span>推薦理由</span><span>'+esc(x.recommendation_reason||'依你的心情推薦')+' ↗</span></div></div></article>').join('')}
+async function loadAnime(){try{if(!SUPABASE_URL||!SUPABASE_ANON_KEY)throw Error();const r=await fetch(SUPABASE_URL+'/rest/v1/anime_titles?select=title,description,mood_tags,cover_url,recommendation_reason,published&published=eq.true&order=id.asc',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});if(!r.ok)throw Error();const rows=await r.json();if(rows.length){animeData=rows.map(x=>({...x,mood_tags:Array.isArray(x.mood_tags)?x.mood_tags.join(','):x.mood_tags,cover_key:x.cover_url}));statusPill.textContent='Supabase：已連線'}}catch(e){statusPill.textContent='Supabase：展示資料'}renderCards()}
+moodGrid.addEventListener('click',e=>{const c=e.target.closest('.mood-card');if(!c)return;document.querySelectorAll('.mood-card').forEach(x=>x.classList.remove('is-active'));c.classList.add('is-active');activeMood=c.dataset.mood;activeCategory='全部';recommendationOffset=0;document.querySelectorAll('.category-chip').forEach(x=>x.classList.toggle('is-active',x.dataset.category==='全部'));moodLabel.textContent='目前心情｜'+activeMood;renderCards();document.querySelector('.cards-section').scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('.category-chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.category-chip').forEach(x=>x.classList.remove('is-active'));c.classList.add('is-active');activeCategory=c.dataset.category;recommendationOffset=0;moodLabel.textContent='目前分類｜'+activeCategory;renderCards()}));
+document.querySelector('#refreshBtn').addEventListener('click',e=>{recommendationOffset++;renderCards();e.currentTarget.textContent='已更新 ✓';setTimeout(()=>e.currentTarget.textContent='換一批 ↻',1400)});
+const dialog=document.querySelector('#loginDialog'),loginBtn=document.querySelector('#loginBtn'),form=document.querySelector('#loginForm'),logout=document.querySelector('#logoutBtn'),nameEl=document.querySelector('#memberName'),emailEl=document.querySelector('#memberEmail'),titleEl=document.querySelector('#loginTitle'),hint=document.querySelector('#loginHint');
+function update(m){if(m){loginBtn.textContent=m.name+' ✓';titleEl.textContent='嗨，'+m.name;hint.textContent='你的展示會員資料已儲存在這個瀏覽器。';form.hidden=true;logout.hidden=false}else{loginBtn.textContent='登入 / 收藏';titleEl.textContent='登入你的動漫宇宙';hint.textContent='輸入暱稱與 Email，建立本機展示會員。';form.hidden=false;logout.hidden=true}}
+update(JSON.parse(localStorage.getItem('animeUniverseMember')||'null'));loginBtn.addEventListener('click',()=>dialog.showModal());document.querySelector('#dialogClose').addEventListener('click',()=>dialog.close());form.addEventListener('submit',e=>{e.preventDefault();const m={name:nameEl.value.trim(),email:emailEl.value.trim()};localStorage.setItem('animeUniverseMember',JSON.stringify(m));update(m);dialog.close()});logout.addEventListener('click',()=>{localStorage.removeItem('animeUniverseMember');update(null);dialog.close()});renderCards();loadAnime();
